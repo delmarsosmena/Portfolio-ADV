@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davao Tech & Public Safety Educational Tour | Delmar O. Sosmena</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top App Navigation Bar (4 Clean Tabs) -->
+  <nav class="navbar">
+    <div class="nav-brand" data-view="view-intro">
+      <span class="pulse-dot"></span>
+      <span>DAVAO_EDUCTOUR // 2026</span>
+    </div>
+
+    <div class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" data-view="view-intro">Delegate ID</button>
+      <button class="tab-btn" data-view="view-stops">5-Stop Explorer</button>
+      <button class="tab-btn" data-view="view-vault">Photo Vault</button>
+      <button class="tab-btn" data-view="view-insights">Field Insights</button>
+    </div>
+
+    <div class="nav-status">
+      <span class="mono-tag">HCDC</span>
+    </div>
+  </nav>
+
+  <!-- MAIN VIEWPORT STAGE (No Page Scroll on Desktop) -->
+  <main class="app-stage">
+    <div class="grid-bg"></div>
+
+    <!-- =========================================================
+         VIEW 1: DELEGATE ID & INTRO SCREEN
+         ========================================================= -->
+    <section id="view-intro" class="app-view active">
+      <div class="view-inner hero-split">
+        
+        <!-- Left Side: Welcome & Intro -->
+        <div class="hero-intro-text">
+          <div class="hero-pill">CET EDUCATIONAL TOUR • A CLASS EXPERIENCE BEYOND THE CLASSROOM</div>
+          <h1>Inside Davao’s <span class="highlight">Tech, Data & Emergency</span> Command</h1>
+          <p>Welcome to my educational tour portfolio. Inspect my delegate field pass on the right, then launch the 5-stop explorer to see our experiences across Davao's IT and public safety hubs.</p>
+          
+          <div class="hero-actions">
+            <button type="button" class="btn-primary switch-view-btn" data-view="view-stops">Enter 5-Stop Explorer →</button>
+            <button type="button" class="btn-secondary switch-view-btn" data-view="view-vault">Open Photo Vault</button>
+          </div>
+
+          <div class="stats-bar">
+            <div class="stat-item">
+              <span class="stat-num">5</span>
+              <span class="stat-label">Tour Stops</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">November</span>
+              <span class="stat-label">24, 2026</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">Davao City</span>
+              <span class="stat-label">Philippines</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Interactive 3D Flip Delegate ID Card -->
+        <div class="id-stage">
+          <div class="lanyard-clip"></div>
+          <div class="id-card" id="delegateIdCard">
+            
+            <!-- FRONT OF ID -->
+            <div class="id-face id-front">
+              <div class="id-top-bar">
+                <span class="id-org">DAVAO EDUCTOUR PASS</span>
+                <span class="id-status">● VERIFIED</span>
+              </div>
+
+              <div class="id-profile-row">
+                <div class="id-avatar-wrap">
+                  <!-- Save your own photo as assets/images/profile.jpg -->
+                  <img src="assets/1 (2).jpg" alt="Delmar O. Sosmena" onerror="this.src='https://placehold.co/240x240/1e293b/38bdf8?text=Your+Photo'">
+                </div>
+                <div class="id-details">
+                  <span class="id-label">DELEGATE NAME</span>
+                  <h3 class="id-name">Delmar O. Sosmena</h3>
+                  
+                  <span class="id-label">PROGRAM / COURSE</span>
+                  <p class="id-role">BS Information Technology</p>
+
+                  <span class="id-label">SCHOOL / INSTITUTION</span>
+                  <p class="id-school">Holy Cross of Davao College</p>
+                </div>
+              </div>
+
+              <div class="id-bio-box">
+                <span class="id-label">ABOUT ME</span>
+                <p>Aspiring developer & tech enthusiast documenting real-world IT infrastructure, software engineering, and smart-city emergency response in Davao.</p>
+              </div>
+
+              <div class="id-footer">
+                <div class="id-barcode">|| ||| | |||| || | |||</div>
+                <button type="button" class="flip-btn" id="flipToBackBtn">Flip ID ↻</button>
+              </div>
+            </div>
+
+            <!-- BACK OF ID -->
+            <div class="id-face id-back">
+              <div class="id-top-bar">
+                <span class="id-org">CLEARANCE & ITINERARY</span>
+                <span class="id-code">ID #DVO-2026-11-24</span>
+              </div>
+
+              <div class="id-back-content">
+                <span class="id-label">AUTHORIZED TOUR ACCESS</span>
+                <ul class="id-access-list">
+                  <li><span>01</span> 911 & VITRO Data Center</li>
+                  <li><span>02</span> Buffet 101 — SM Lanang</li>
+                  <li><span>03</span> Jairosoft Software Hub</li>
+                  <li><span>04</span> Public Safety & Security Office</li>
+                  <li><span>05</span> Central 911 Command Center</li>
+                </ul>
+
+                <div class="id-quote">
+                  "Bridging classroom theory with Davao's real-world technology and public safety systems."
+                </div>
+              </div>
+
+              <div class="id-footer">
+                <span class="id-valid">VALID: DAVAO TOUR 2026</span>
+                <button type="button" class="flip-btn" id="flipToFrontBtn">Front ↺</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: INTERACTIVE 5-STOP EXPLORER
+         ========================================================= -->
+    <section id="view-stops" class="app-view">
+      <div class="view-inner stops-layout">
+        
+        <!-- 5-Stop Route Bar -->
+        <div class="route-stepper" id="routeStepper">
+          <button class="step-node active" data-stop="0">
+            <span class="step-num">STOP 01</span>
+            <span class="step-name">911 & VITRO</span>
+          </button>
+          <div class="step-line"></div>
+          <button class="step-node" data-stop="1">
+            <span class="step-num">STOP 02</span>
+            <span class="step-name">Buffet 101 SM Lanang</span>
+          </button>
+          <div class="step-line"></div>
+          <button class="step-node" data-stop="2">
+            <span class="step-num">STOP 03</span>
+            <span class="step-name">Jairosoft</span>
+          </button>
+          <div class="step-line"></div>
+          <button class="step-node" data-stop="3">
+            <span class="step-num">STOP 04</span>
+            <span class="step-name">PSSO Davao</span>
+          </button>
+          <div class="step-line"></div>
+          <button class="step-node" data-stop="4">
+            <span class="step-num">STOP 05</span>
+            <span class="step-name">Central 911</span>
+          </button>
+        </div>
+
+        <!-- Dossier Split Panel -->
+        <div class="dossier-panel">
+          <div class="dossier-media">
+            <div class="main-photo-frame">
+              <img id="dossierMainImg" src="assets/images/stop1-1.jpg" alt="Stop Photo" onerror="this.src='https://placehold.co/800x500/0f172a/38bdf8?text=Add+Stop+Photo'">
+              <span class="photo-badge" id="dossierCategory">INFRASTRUCTURE & CONNECTIVITY</span>
+            </div>
+            <div class="thumb-strip" id="dossierThumbs"></div>
+          </div>
+
+          <div class="dossier-info">
+            <div class="dossier-meta">
+              <span id="dossierStepTag" class="mono-tag">STOP 01 OF 05</span>
+              <span id="dossierLocation" class="loc-tag">📍 Davao City</span>
+            </div>
+            <h2 id="dossierTitle">911 & VITRO Data Center</h2>
+            <p id="dossierSummary" class="dossier-summary"></p>
+
+            <div class="info-box">
+              <h4>💡 Technical & Industry Takeaways</h4>
+              <ul id="dossierTakeaways"></ul>
+            </div>
+
+            <div class="info-box reflection-box">
+              <h4>✍️ Personal Experience & Reflection</h4>
+              <p id="dossierReflection"></p>
+            </div>
+
+            <div class="dossier-controls">
+              <button id="prevStopBtn" class="nav-stop-btn">← Previous Stop</button>
+              <button id="nextStopBtn" class="nav-stop-btn">Next Stop →</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: PERSONALIZED PHOTO VAULT (Stops + Certificate + Cohort)
+         ========================================================= -->
+    <section id="view-vault" class="app-view">
+      <div class="view-inner vault-layout">
+        <div class="vault-top-bar">
+          <div>
+            <span class="mono-tag">// PERSONALIZED GALLERY</span>
+            <h2>Tour Photo Vault</h2>
+          </div>
+
+          <div class="filter-bar" id="vaultFilters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="vitro">01. VITRO & 911</button>
+            <button class="filter-btn" data-filter="buffet">02. Buffet 101</button>
+            <button class="filter-btn" data-filter="jairosoft">03. Jairosoft</button>
+            <button class="filter-btn" data-filter="psso">04. PSSO</button>
+            <button class="filter-btn" data-filter="central911">05. Central 911</button>
+            <button class="filter-btn" data-filter="certificate">Certificate</button>
+            <button class="filter-btn" data-filter="cohort">Cohort</button>
+          </div>
+        </div>
+
+        <!-- Internal Scrollable Grid Inside Fixed Screen -->
+        <div class="photo-grid" id="photoGrid">
+          <!-- Certificate -->
+          <div class="photo-card zoomable-photo" data-stop="certificate" data-caption="Certificate of Completion — CET Educational Tour in Davao City (November 24, 2026) awarded to Delmar O. Sosmena.">
+            <img src="assets/cetdelm.jpg" alt="Certificate of Completion" onerror="this.src='https://placehold.co/600x420/1e293b/fbbf24?text=Certificate+(certificate.jpg)'">
+            <div class="photo-overlay">
+              <span class="overlay-tag">Credential • HCDC</span>
+              <p>Certificate of Completion</p>
+            </div>
+          </div>
+
+          <!-- Cohort / Friends Photos -->
+          <div class="photo-card zoomable-photo" data-stop="cohort" data-caption="With my HCDC BSIT classmates during our CET Educational Tour in Davao City.">
+            <img src="assets/w/friends.jpg" alt="Cohort Photo 1" onerror="this.src='https://placehold.co/600x420/1e293b/38bdf8?text=Cohort+Photo+1+(friends-1.jpg)'">
+            <div class="photo-overlay">
+              <span class="overlay-tag">Cohort • HCDC BSIT</span>
+              <p>Tour day with classmates</p>
+            </div>
+          </div>
+
+          <div class="photo-card zoomable-photo" data-stop="cohort" data-caption="Mid-tour break and group snapshot with classmates in Davao City.">
+            <img src="assets/friends2.jpg" alt="Cohort Photo 2" onerror="this.src='https://placehold.co/600x420/1e293b/10b981?text=Cohort+Photo+2+(friends-2.jpg)'">
+            <div class="photo-overlay">
+              <span class="overlay-tag">Cohort • Fellowship</span>
+              <p>Group memory between stops</p>
+            </div>
+          </div>
+
+          <!-- Stop 1 -->
+          <div class="photo-card zoomable-photo" data-stop="vitro" data-caption="Exploring enterprise server infrastructure and emergency systems at PLDT & VITRO.">
+            <img src="assets/pldt1.jpg" alt="PLDT and VITRO" onerror="this.src='https://placehold.co/600x420/1e293b/38bdf8?text=911+%26+VITRO+Photo+1'">
+            <div class="photo-overlay">
+              <span class="overlay-tag">Stop 01 • PLDT & VITRO</span>
+              <p>Data center & connectivity tour</p>
+            </div>
+          </div>
+
+          <div class="photo-card zoomable-photo" data-stop="vitro" data-caption="Team snapshot during our technical briefing at VITRO & PLDT.">
+            <img src="assets/pldt2.jpg" alt="PLDT and VITRO Group" onerror="this.src='https://placehold.co/600x420/1e293b/38bdf8?text=911+%26+VITRO+Photo+2'">
+            <div class="photo-overlay">
+              <span class="overlay-tag">Stop 01 • PLDT & VITRO</span>
+              <p>Technical briefing & facility tour</p>
+            </div>
+          </div>
+
+          <!-- Stop 2 -->
+          <div class="photo-card zoomable-photo" data-stop="buffet" data-caption="Taking a well-deserved lunch break and bonding with the team at Buffet 101, SM Lanang.">
+            <img src="assets/lunch1.jpg" alt="Buffet 101 SM Lanang" onerror="this.src='https://placehold.co/600x420/1e293b/fbbf24?text=Buffet+101+Photo+1'">
+            <div class="photo-overlay">
+              <span class="overlay-tag">Stop 02 • Buffet 101 SM Lanang</span>
+              <p>Mid-tour lunch & group fellowship</p>
+            </div>
+          </div>
+
+          <div class="photo-card zoomable-photo" data-stop="buffet" data-caption="Recharging over great food at SM Lanang before heading to our afternoon stops.">
+            <img src="assets/lunch2.jpg" alt="Buffet 101 Group" onerror="this.src='https://placehold.co/600x420/1e293b/fbbf24?text=Buffet+101+Photo+2'">
+            <div class="photo-overlay">
+              <span class="overlay-tag">Stop 02 • Buffet 101 SM Lanang</span>
+              <p>Classmate fellowship at SM Lanang</p>
+            </div>
+          </div>
+
+          <!-- Stop 3 -->
+          <div class="photo-card zoomable-photo" data-stop="jairosoft" data-caption="Inside Jairosoft: Learning modern software development workflows, AI solutions, and agile teamwork.">
+            <img src="assets/JAIRO1.jpg" alt="Jairosoft Davao" onerror="this.src='https://placehold.co/600x420/1e293b/34d399?text=Jairosoft+Photo+1'">
+            <div class="photo-overlay">
+              <span class="overlay-tag">Stop 03 • Jairosoft</span>
+              <p>Software engineering & innovation hub</p>
+            </div>
+          </div>
+
+          <div class="photo-card zoomable-photo" data-stop="jairosoft" data-caption="Industry talk with Jairosoft engineers on building scalable apps in Davao City.">
+            <img src="assets/JAIRO2.jpg" alt="Jairosoft Session" onerror="this.src='https://placehold.co/600x420/1e293b/34d399?text=Jairosoft+Photo+2'">
+            <div class="photo-overlay">
+              <span class="overlay-tag">Stop 03 • Jairosoft</span>
+              <p>Developer Q&A and office immersion</p>
+            </div>
+          </div>
+
+          <!-- Stop 4 -->
+          <div class="photo-card zoomable-photo" data-stop="psso" data-caption="Briefing at the Public Safety and Security Office (PSSO) on city-wide coordination and peace protocols.">
+            <img src="assets/psso1.jpg" alt="PSSO Davao" onerror="this.src='https://placehold.co/600x420/1e293b/f87171?text=PSSO+Photo+1'">
+            <div class="photo-overlay">
+              <span class="overlay-tag">Stop 04 • PSSO</span>
+              <p>Public Safety & Security operations</p>
+            </div>
+          </div>
+
+          <div class="photo-card zoomable-photo" data-stop="psso" data-caption="Learning how PSSO coordinates security and traffic monitoring across Davao City.">
+            <img src="assets/psso2.jpg" alt="PSSO Briefing" onerror="this.src='https://placehold.co/600x420/1e293b/f87171?text=PSSO+Photo+2'">
+            <div class="photo-overlay">
+              <span class="overlay-tag">Stop 04 • PSSO</span>
+              <p>City-wide safety strategy session</p>
+            </div>
+          </div>
+
+          <!-- Stop 5 -->
+          <div class="photo-card zoomable-photo" data-stop="central911" data-caption="Witnessing real-time emergency dispatch, CCTV monitoring, and disaster response at Central 911.">
+            <img src="assets/9111.jpg" alt="Central 911 Davao" onerror="this.src='https://placehold.co/600x420/1e293b/a78bfa?text=Central+911+Photo+1'">
+            <div class="photo-overlay">
+              <span class="overlay-tag">Stop 05 • Central 911</span>
+              <p>Emergency dispatch & command center</p>
+            </div>
+          </div>
+
+          <div class="photo-card zoomable-photo" data-stop="central911" data-caption="Final tour stop at Central Communication and Emergency Response Center (Central 911).">
+            <img src="assets/9112.jpg" alt="Central 911 Operations" onerror="this.src='https://placehold.co/600x420/1e293b/a78bfa?text=Central+911+Photo+2'">
+            <div class="photo-overlay">
+              <span class="overlay-tag">Stop 05 • Central 911</span>
+              <p>Live emergency response systems</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: FIELD INSIGHTS & REFLECTION SUMMARY
+         ========================================================= -->
+    <section id="view-insights" class="app-view">
+      <div class="view-inner insights-layout">
+        <div class="insights-header">
+          <span class="mono-tag">// SYNTHESIS & REFLECTION</span>
+          <h2>Key Takeaways From Our 5-Stop Expedition</h2>
+          <p>How enterprise infrastructure, local software engineering, and public safety connect in Davao City.</p>
+        </div>
+
+        <div class="insights-grid">
+          <article class="insight-card">
+            <span class="insight-num">01</span>
+            <h3>Enterprise Infrastructure & Software</h3>
+            <p class="insight-stops">VITRO & PLDT • Jairosoft</p>
+            <p>Visiting <strong>VITRO</strong> revealed the physical backbone of modern connectivity—redundant power, cooling, and high-security server racks. At <strong>Jairosoft</strong>, we saw the software layer built on top: agile engineering teams developing cloud and AI solutions right here in Davao.</p>
+          </article>
+
+          <article class="insight-card">
+            <span class="insight-num">02</span>
+            <h3>Smart-City Public Safety & Dispatch</h3>
+            <p class="insight-stops">PSSO Davao • Central 911</p>
+            <p>Seeing the <strong>Public Safety and Security Office (PSSO)</strong> and <strong>Central 911</strong> demonstrated how technology directly saves lives. Real-time CCTV surveillance, GPS tracking, and multi-agency emergency dispatch showed the real-world impact of reliable IT systems.</p>
+          </article>
+
+          <article class="insight-card">
+            <span class="insight-num">03</span>
+            <h3>Fellowship & Career Perspective</h3>
+            <p class="insight-stops">Buffet 101 SM Lanang</p>
+            <p>Our lunch break at <strong>Buffet 101 SM Lanang</strong> gave us time to reflect, share insights with classmates, and appreciate how every stop connected our classroom lessons to real career paths in technology and public service.</p>
+          </article>
+        </div>
+
+        <div class="insights-footer-cta">
+          <button type="button" class="btn-secondary switch-view-btn" data-view="view-intro">← Back to Delegate ID</button>
+          <button type="button" class="btn-primary switch-view-btn" data-view="view-stops">Revisit 5-Stop Explorer</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="Expanded Memory">
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
