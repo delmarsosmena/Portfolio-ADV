@@ -18,8 +18,9 @@
 }
 
 html, body {
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
   font-family: 'Plus Jakarta Sans', sans-serif;
   background-color: var(--bg);
   color: var(--text);
@@ -45,7 +46,8 @@ h1, h2, h3, h4 {
   padding: 0 4%;
   background: rgba(11, 17, 32, 0.95);
   border-bottom: 1px solid var(--border);
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
 }
 
@@ -96,16 +98,17 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 
-/* Main Fixed Viewport Stage */
+/* Main Viewport Stage (scrollable if content is tall) */
 .app-stage {
   position: relative;
-  height: calc(100vh - 64px);
+  min-height: calc(100vh - 64px);
   width: 100%;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: visible;
 }
 
 .grid-bg {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background-image: radial-gradient(rgba(56, 189, 248, 0.13) 1px, transparent 1px);
   background-size: 28px 28px;
@@ -114,12 +117,12 @@ h1, h2, h3, h4 {
 }
 
 .app-view {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  min-height: calc(100vh - 64px);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem 4%;
+  padding: 2rem 4%;
   z-index: 1;
   animation: fadeSlideIn 0.32s ease forwards;
 }
@@ -603,7 +606,7 @@ h1, h2, h3, h4 {
    VIEW 3: PHOTO VAULT
    ========================================================= */
 .vault-layout {
-  height: 100%;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -651,8 +654,6 @@ h1, h2, h3, h4 {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 1rem;
-  max-height: calc(100vh - 200px);
-  overflow-y: auto;
   padding-right: 4px;
 }
 
@@ -896,17 +897,18 @@ h1, h2, h3, h4 {
 
 /* Responsive fallback for mobile/tablet */
 @media (max-width: 960px) {
-  html, body {
+  .navbar {
     height: auto;
-    overflow-y: auto;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.75rem 4%;
   }
-  .app-stage {
-    height: auto;
-    overflow: visible;
+  .nav-tabs {
+    flex-wrap: wrap;
   }
   .app-view {
-    position: relative;
-    padding: 2rem 5%;
+    align-items: flex-start;
+    padding: 1.5rem 5%;
   }
   .hero-split,
   .dossier-panel,
@@ -916,7 +918,6 @@ h1, h2, h3, h4 {
   }
   .photo-grid {
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    max-height: none;
   }
   .route-stepper {
     overflow-x: auto;
